@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#4c1d95">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="رحلة الرجوع">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>رحلة الرجوع</title>
+<meta name="claude:search" content="متتبع يومي بالعربي للعادات الصغيرة والصلاة: علامات صح لثلاث عادات يومية، وتقييم الحضور في كل صلاة من 1 إلى 5، وخانات للكتابة اليومية. فيه خطة ستة أسابيع بروابط فيديوهات وقائمة ثلاثين جلسة تعلّم عليها، وصفحة تقدّم فيها شبكة آخر أسبوعين ومتوسط لكل صلاة. تحت كل فيديو ملخص قصير وتمرين عملي، وفيه صفحة لرمضان بثوابت يومية تتعلّم عليها ومراحل وقواعد. شبه تطبيقات تتبع العادات ودفتر الورد اليومي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f4ff,#100b1e);--card:light-dark(#ffffff,#1a1430);--ink:light-dark(#1e1633,#f2eefc);--mute:light-dark(#6b6485,#aaa2c6);
+--deep:light-dark(#4c1d95,#2e1065);--deep-ink:#faf7ff;--line:light-dark(#e6defa,#2e2550);--acc:#7c3aed;--acc2:#c026d3;--soft:light-dark(#f1eaff,#251b42);
+--grad:linear-gradient(135deg,light-dark(#4c1d95,#1e0b4b) 0%,light-dark(#7c3aed,#4c1d95) 55%,light-dark(#c026d3,#86198f) 100%)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;line-height:1.15;margin:0}
+a{color:var(--acc2)}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding-inline:max(16px,4vw)}
+header{background:var(--grad);color:var(--deep-ink);position:relative;overflow:hidden}
+header .wrap{padding-block:22px 0;position:relative;z-index:1}
+header svg.sky{position:absolute;inset:auto 0 0 0;width:100%;height:100%;z-index:0;opacity:.9}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(32px,6vw,48px)}
+.sub{opacity:.85;margin:4px 0 0}
+.streak{text-align:center;background:rgba(255,255,255,.12);border-radius:14px;padding:8px 16px}
+.streak b{display:block;font-size:34px;font-family:"Reem Kufi";line-height:1}
+nav{display:flex;gap:4px;margin-top:18px;overflow-x:auto}
+nav button{flex:none;background:none;border:0;color:var(--deep-ink);opacity:.75;padding:12px 16px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;white-space:nowrap;font-weight:500}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+main{padding-block:22px 60px}
+section.view{display:none}section.view.on{display:block}
+.daybar{display:flex;align-items:center;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.daybar button{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:18px}
+.daybar .d{font-weight:700;font-size:18px;flex:1}
+.daybar .today{font-size:14px;padding-inline:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.card{background:var(--card);border-radius:18px;padding:18px;border:1px solid var(--line)}
+.card h2{font-size:22px;margin-bottom:4px}
+.card .hint{color:var(--mute);font-size:14px;margin:0 0 12px}
+.habit{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.habit:first-of-type{border-top:0}
+.tick{width:44px;height:44px;flex:none;border-radius:50%;border:2px solid var(--acc2);background:none;cursor:pointer;display:grid;place-items:center}
+.tick svg{width:22px;height:22px;stroke:#fff;stroke-width:3;fill:none;opacity:0}
+.tick[aria-pressed=true]{background:var(--acc2)}.tick[aria-pressed=true] svg{opacity:1}
+.habit span{flex:1;font-weight:500}
+.prayer{display:grid;grid-template-columns:5.5em auto 1fr;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.prayer:first-of-type{border-top:0}
+.prayer .n{font-weight:700}
+.chip{min-height:44px;padding:0 12px;border-radius:22px;border:1.5px solid var(--line);background:none;cursor:pointer;font-size:14px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--acc2);border-color:var(--acc2);color:#fff}
+.rate{display:flex;gap:4px;justify-content:flex-end;flex-wrap:wrap}
+.rate button{width:38px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:none;cursor:pointer;font-weight:700}
+.rate button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+@media(max-width:480px){.prayer{grid-template-columns:1fr auto}.rate{grid-column:1/-1;justify-content:stretch}.rate button{flex:1}}
+.week{background:var(--deep);color:var(--deep-ink);border:0}
+.week .hint{color:inherit;opacity:.8}
+.week ul{margin:8px 0 0;padding-inline-start:20px}
+.week .tag{display:inline-block;background:var(--acc);color:#fff;border-radius:8px;padding:2px 10px;font-size:14px;margin-bottom:8px}
+label.f{display:block;font-weight:500;margin:12px 0 4px}
+textarea,input[type=text],input[type=date]{width:100%;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+textarea{min-height:90px;resize:vertical}
+.save{font-size:13px;color:var(--mute);margin-top:8px;min-height:1.4em}
+.next{display:flex;gap:14px;align-items:center;background:var(--soft);border-radius:14px;padding:14px;margin-bottom:12px}
+.next .num{font-family:"Reem Kufi";font-size:36px;color:var(--acc2);line-height:1;flex:none;width:2ch;text-align:center}
+.next p{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--acc);color:#fff;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.ghost{background:none;border:1.5px solid var(--line);color:var(--ink)}
+.vids{list-style:none;margin:0;padding:0}
+.vids li{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.vids li:first-child{border-top:0}
+.vids .t{flex:1}
+.vids .t a{color:var(--ink);text-decoration:none;font-weight:500}
+.vids .t a:hover{text-decoration:underline}
+.vids small{display:block;color:var(--mute)}
+.vids .s{margin:6px 0 0;font-size:15px;line-height:1.6}
+.vids .x{margin:6px 0 0;font-size:15px;background:var(--soft);border-radius:10px;padding:6px 10px}
+.vids li{align-items:flex-start}
+.src{display:inline-block;margin-inline-start:8px;font-size:13px;color:var(--mute)}
+.phases{margin:0;padding-inline-start:22px}.phases li{margin-bottom:10px}
+.ramhead{background:var(--grad);color:var(--deep-ink)}.ramhead .hint{color:inherit;opacity:.8}
+.vids li.done .t a{color:var(--mute);text-decoration:line-through}
+.wk{margin-top:26px}
+.wk h3{font-size:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wk h3 em{font-style:normal;font-size:14px;font-family:"IBM Plex Sans Arabic";background:var(--acc);color:#fff;border-radius:8px;padding:2px 10px}
+.wk .do{background:var(--soft);border-radius:14px;padding:12px 16px;margin:10px 0}
+.wk .do ul{margin:4px 0 0;padding-inline-start:20px}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%;background:var(--acc2)}
+.heat{display:grid;grid-template-columns:6.5em repeat(14,minmax(0,1fr));gap:3px;font-size:13px;align-items:center}
+.heat .c{aspect-ratio:1;border-radius:4px;background:var(--line)}
+.heat .c.on{background:var(--acc2)}
+.heat .lb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.heat .dh{text-align:center;color:var(--mute);font-size:11px}
+.prow{display:grid;grid-template-columns:5em 1fr 3em;gap:10px;align-items:center;padding:6px 0}
+.prow b{text-align:left}
+.big{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:8px}
+.big div b{display:block;font-family:"Reem Kufi";font-size:40px;color:var(--acc2);line-height:1.1}
+.note{font-size:14px;color:var(--mute)}
+.set .habit input{flex:1}
+.pill{font-size:13px;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.tick,.chip,.rate button{transition:background .15s}}
+</style>
+</head>
+<body>
+<header>
+<svg class="sky" viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle cx="140" cy="60" r="26" fill="#f3e7c9" opacity=".9"/><circle cx="152" cy="52" r="24" fill="#561fa8" style="fill:light-dark(#561fa8,#24104f)"/>
+<g fill="#2e1065" opacity=".85"><rect x="600" y="120" width="360" height="80"/><path d="M700 120 a80 80 0 0 1 160 0z"/><rect x="618" y="60" width="18" height="140"/><path d="M612 64 l15 -30 l15 30z"/><rect x="924" y="60" width="18" height="140"/><path d="M918 64 l15 -30 l15 30z"/></g>
+<g fill="#1e0b4b"><rect x="0" y="170" width="1000" height="30"/></g>
+<g fill="#f3e7c9" opacity=".55"><circle cx="300" cy="40" r="1.6"/><circle cx="420" cy="80" r="1.2"/><circle cx="520" cy="30" r="1.4"/><circle cx="60" cy="120" r="1.2"/><circle cx="250" cy="110" r="1"/></g>
+</svg>
+<div class="wrap">
+<div class="top">
+<div><h1>رحلة الرجوع</h1><p class="sub" id="weekline">قليل دائم.. أحب إلى الله من كثير منقطع</p></div>
+<div class="streak"><b id="streak">0</b><span>يوم متواصل</span></div>
+</div>
+<nav role="tablist">
+<button role="tab" id="t-today" aria-selected="true" data-v="today">اليوم</button>
+<button role="tab" id="t-plan" aria-selected="false" data-v="plan">الخطة</button>
+<button role="tab" id="t-nafsi" aria-selected="false" data-v="nafsi">مع نفسي (30 يوم)</button>
+<button role="tab" id="t-ram" aria-selected="false" data-v="ram">رمضان</button>
+<button role="tab" id="t-prog" aria-selected="false" data-v="prog">تقدّمي</button>
+<button role="tab" id="t-set" aria-selected="false" data-v="set">الإعدادات</button>
+</nav>
+</div>
+</header>
+<main class="wrap">
+
+<section class="view on" id="v-today">
+<div class="daybar">
+<button id="prev" aria-label="اليوم اللي فات">→</button>
+<span class="d" id="dlabel"></span>
+<button class="today" id="gotoday">النهارده</button>
+<button id="nextd" aria-label="اليوم اللي بعده">←</button>
+</div>
+<div class="grid">
+<div class="card">
+<h2>أقل القليل</h2>
+<p class="hint">3 حاجات صغيرة كل يوم مهما حصل. لو فوّتّ واحدة، كمّل بكرة من غير جلد ذات.</p>
+<div id="habits"></div>
+</div>
+<div class="card">
+<h2>صلاتي</h2>
+<p class="hint">علّم لو صليتها في وقتها، وإدّي نفسك رقم من 1 لـ5 على قد ما كنت حاضر فيها. الهدف إنك تلاحظ، مش إنك تجيب 5.</p>
+<div id="prayers"></div>
+</div>
+<div class="card week" id="weekcard"></div>
+<div class="card">
+<h2>دفتر اليوم</h2>
+<label class="f" for="j-g">غنيمة النهارده: حاجة حلوة كسبتها، حتى لو صغيرة</label>
+<input type="text" id="j-g" data-k="g">
+<label class="f" for="j-a">آية أو معنى وقفت عنده</label>
+<input type="text" id="j-a" data-k="a">
+<label class="f" for="j-f">تفريغ: اكتب اللي جواك زي ما هو، من غير ما تحكم عليه</label>
+<textarea id="j-f" data-k="f"></textarea>
+<div class="save" id="saved"></div>
+</div>
+</div>
+</section>
+
+<section class="view" id="v-plan">
+<div class="card" style="margin-bottom:8px">
+<h2>خطة 6 أسابيع: الرجوع لربنا والخشوع</h2>
+<p class="hint" style="margin:0">تحت كل فيديو ملخص قصير وتمرين عملي من كلام الفيديو نفسه (من التفريغ، وممكن يكون فيه غلطة بسيطة). اللي عليه (من القناة) من الفيديوهات، واللي عليه (نصيحة عامة) نصايح معروفة.</p>
+</div>
+<div id="weeks"></div>
+</section>
+
+<section class="view" id="v-nafsi">
+<div class="card">
+<h2>برنامج «مع نفسي»: حلقة كل يوم</h2>
+<p class="hint">30 حلقة، كل حلقة حوالي 15 دقيقة. بعد كل حلقة اكتب 5 دقايق في «دفتر اليوم»: فهمت إيه؟ وهطبّق إيه النهارده؟</p>
+<div class="next" id="nafsinext"></div>
+<div class="bar"><i id="nafsibar" style="width:0"></i></div>
+<p class="pill" id="nafsicount"></p>
+<ul class="vids" id="nafsilist"></ul>
+</div>
+</section>
+
+<section class="view" id="v-ram">
+<div class="card ramhead">
+<h2>رمضان: ممارسات ثابتة تمشي عليها</h2>
+<p>رمضان الجاي حوالي <b>8 فبراير 2027</b> (حسب الرؤية). لو بدأت خطة الـ6 أسابيع يوم الاتنين 21 ديسمبر، هتخلص 31 يناير، ويفضل أسبوع تجهيز قبل رمضان.</p>
+<p class="hint">اللي عليه «من القناة» جاي من ملخصات فيديوهات الدكتور عبدالرحمن ذاكر الهاشمي. واللي عليه «نصيحة عامة» نصايح معروفة، مش من الفيديوهات.</p>
+</div>
+<div class="grid">
+<div class="card">
+<h2>ثوابت اليوم في رمضان</h2>
+<p class="hint">علّم اللي عملته النهارده. ابدأ بأقل القليل، والهدف إنك تثبت، مش إنك تجيب الكل من أول يوم.</p>
+<div id="ramlist"></div>
+<div class="bar"><i id="rambar" style="width:0"></i></div>
+<p class="pill" id="ramcount"></p>
+</div>
+<div class="card">
+<h2>المراحل</h2>
+<ol class="phases" id="ramphases"></ol>
+</div>
+<div class="card">
+<h2>قواعد من الفيديوهات</h2>
+<ul id="ramrules"></ul>
+</div>
+</div>
+</section>
+
+<section class="view" id="v-prog">
+<div class="grid">
+<div class="card">
+<h2>آخر 14 يوم</h2>
+<div class="big"><div><b id="p-days">0</b>يوم كامل الـ3</div><div><b id="p-ontime">0%</b>صلوات في وقتها</div><div><b id="p-vids">0</b>فيديو خلّصته</div></div>
+<div class="heat" id="heat"></div>
+</div>
+<div class="card">
+<h2>أنهي صلاة أحسن؟</h2>
+<p class="hint">متوسط الحضور في كل صلاة آخر 14 يوم. اللي تحت دي اشتغل على تمرين الخشوع فيها الأول.</p>
+<div id="pbars"></div>
+</div>
+<div class="card">
+<h2>غنايمك</h2>
+<p class="hint">آخر حاجات حلوة كتبتها. ارجعلها لما تحس إنك مش متقدم.</p>
+<ul class="vids" id="ghanaim"></ul>
+</div>
+</div>
+</section>
+
+<section class="view set" id="v-set">
+<div class="grid">
+<div class="card">
+<h2>بدأت إمتى؟</h2>
+<p class="hint">منه بنحسب إنت في أنهي أسبوع من الخطة.</p>
+<input type="date" id="s-start">
+</div>
+<div class="card">
+<h2>عاداتك الـ3</h2>
+<p class="hint">خليها صغيرة لدرجة إنك تخجل ماتعملهاش. ماتزوّدش عليها غير لو بقت ثابتة أسبوعين ورا بعض.</p>
+<div class="habit"><input type="text" id="s-h0"></div>
+<div class="habit"><input type="text" id="s-h1"></div>
+<div class="habit"><input type="text" id="s-h2"></div>
+<div class="save" id="ssaved"></div>
+</div>
+<div class="card">
+<h2>بياناتك</h2>
+<p class="hint" id="storeinfo">بيتحمّل…</p>
+<button class="btn ghost" id="copy">انسخ كل بياناتي كنص</button>
+<p class="save" id="copied"></p>
+</div>
+</div>
+</section>
+</main>
+
+<script>
+{
+const NAFSI = [["HTG87X8n_jE", 19, "ما قصة الجلسات؟ ومن أنا؟ طبيب نفسي أم معالج نفسي؟"], ["jn04TL3-kmA", 11, "لمن هذه الجلسات؟ وكيف يمكن الانتفاع منها؟"], ["4JUGxIBdqHM", 14, "التنمية البشرية: خرافة أم شعوذة أم علم؟ ما لها وما عليها؟ كيف أحكم؟"], ["0bp11HhXMdo", 12, "بين التنمية البشرية وفقه النفس"], ["-oIPp0TWrUU", 13, "مادة [فقه النفس]: ما هي؟ ومن أين جاءت؟ ولماذا؟ وما جديدها؟"], ["4ZL5uL_0HBo", 15, "من المقدمات إلى عتبات الوجود والمخلوقية = {اقرأ} أولا"], ["23aLD1S5bwU", 15, "المُدخَلات: ما هي؟ وما قصتها؟ وما علاقتها بالصحة النفسية؟"], ["mEDBTlvCoz0", 15, "خطر المُدخَلات في الإعلام والتربية والصورة والفن ومفهوم الشخصية"], ["TqX55qPfhzA", 15, "بين تطنيش المُدخَلات والجهل وضعف الشخصية"], ["a18LIO0-fjQ", 14, "المُدخلات ودائرة الجهل والأمراض النفسية"], ["Rth-Sr42Wps", 14, "بين الحس والتفكير: قصص حول أثر الجهل العام والخاص على النفس"], ["-MDRa6yBpqY", 15, "ألا يكفي التفكير؟ لماذا العقل؟ وما قصة الأمية المركّبة؟"], ["1SghU4IditI", 13, "من التفكير إلى العقل: هناك معوّقات؛ ما هي؟ وكيف أتجاوزها؟"], ["uuZiTHv-xsw", 15, "أتفلسف أم أعقل؟ منطق ومغالطات منطقية وعلم كلام ... ماذا عن القرآن؟"], ["Foz2moPaC8c", 14, "ما علاقة العقل بكلمة {اقرأ}؟ وما علاقة الإيمان بالمرض النفسي؟"], ["w5s6lnxVrh8", 17, "من الوجود إلى المخلوقية ... الأنانية والإيثار ... النفس والسرداب"], ["RUdUWCThL2k", 16, "قراءة النفس ... بر الوالدين ... ثانوية عامة ... تخصص جامعي"], ["Ma-s7ijp7kM", 16, "نفس = جسد + روح: لماذا؟ إعاقة جسدية أم روحية؟ ولماذا بكيت؟"], ["mMT9PV_bCkw", 15, "إعاقة روحية ... أمراض قلوب ... مُخرجات نفسية ... حجاب شرعي"], ["kXSR7_Tk9ck", 14, "المخلوقية ... الحاجات ... الإلحاد والإيمان ... قبول الضعف"], ["_sJQLEVofMU", 14, "المخلوقية والحاجة والألم واللذة - التعلق المرضي والتربية"], ["4-vwtITfO58", 15, "المخلوقية - الألم واللذة - التعلق - الغناء - المعقولات والتوقعات"], ["YXs3D6aUl2M", 16, "المخلوقية - الألم واللذة - الشقاء والكبد - الطمأنينة والسعادة والرضا"], ["maimLDSNgOI", 17, "الزهد النفسي - التعبير - الصدقة النفسية – الحيل النفسية والمُخادعات"], ["KDRn6waN5cc", 13, "التعبير - الحيل النفسية والمُخادَعات – الضحك وخطورته - قسوة القلب"], ["C9trK9q7I_Y", 15, "الاستبصار والتبصر وقراءة النفس – كراسة قراءة النفس: ماذا؟ لماذا؟ وكيف؟"], ["chM1MffT_Yw", 16, "قبول الضعف – كيف أقبل ضعفي؟ ولماذا؟ ولكني أخشى التقاعس واليأس إذا قبلت ضعفي؟"], ["M3EFmnoaakU", 17, "بين قبول الضعف والتخلية والتفريغ – بين بر الوالدين ورضا الوالدين"], ["7aUOt2LyL_0", 16, "من التخلية إلى التحلية – ماذا أحتاج لصحة نفسية أساسية؟"], ["DDfvTAMhKj4", 17, "مفهوم التزكية وتقدير النفس – نصائح الختام والخلاصة"]];
+const WEEKS = [
+ {t:"افهم الطريق",when:"الأسبوع 1",
+  do:["اختار عاداتك الـ3 (أقل القليل): الصلوات في وقتها، 5 دقايق قرآن بعد صلاة ثابتة، وذكر واحد ثابت.","لو بتفوّت صلوات، فالهدف الوحيد الأسبوع ده إنك تصليهم في وقتهم. وكفاية.","بالليل علّم ✔ أو ✘. ولو فوّتّ حاجة ماتجلدش نفسك."],
+  v:[["Xk434LUKnqU","الأنس بالله عِوض المستوحشين (من كتاب الفوائد لابن القيم)",26],["YDNQCThKH-A","فوائد من مع نفسي: الخلاصة = الله أولاً، أنا، الآخر",5],["RxhUSF_2dZw","فقه عمل اليوم والليلة: كيف يكون أحب الأعمال إلى الله أقلّها؟ (قسّمه على 3 أيام)",112],["dkOQY0Qok_k","أنا ومذكرتي: التوقف والصلاة",1],["c34nIhSRIXM","أنا ومذكرتي: صلاتي.. مذكّرتي.. وأكثر",1]]},
+ {t:"الصلاة نفسها (1)",when:"الأسبوع 2",
+  do:["(من القناة) التوقف: قبل ما تكبّر اقف 30 ثانية، والموبايل بعيد، وقول لنفسك «أنا رايح أقابل ربنا».","(نصيحة عامة) اتوضّى على مهل. الوضوء أول مرحلة في الصلاة.","(نصيحة عامة) اقرأ تفسير الفاتحة مرة واحدة كويس."],
+  v:[["jzuEBzpHt1w","مجالس فقه النفس 112: اليوم والليلة + مركزية الصلاة",81],["5iOahWz7fFA","ونفس: فقه الوضوء والطهارة والغسل",50],["yPW5XV4wcP8","ونفس: فقه الصلاة، الجزء الأول",48]]},
+ {t:"الصلاة نفسها (2)",when:"الأسبوع 3",
+  do:["(نصيحة عامة) اتأنّى في الركوع والسجود وماتستعجلش.","(نصيحة عامة) في السجدة الأخيرة ادعي بكلامك إنت، حتى لو جملة واحدة.","(من القناة) التخلية: لو دماغك مليانة، اكتب اللي شاغلك في دقيقة قبل الصلاة.","بص في «تقدّمي» واعرف أنهي صلاة أضعف."],
+  v:[["AMcRQFEyyZg","مجالس فقه النفس 116: الصلاة",96],["h17pN36J41o","ونفس: فقه الصلاة، الجزء التاني",54],["XoND0zb4_0c","ما فائدة تجديد المعلومات اللي أعرفها؟ مثال الصلاة والورد اليومي",2]]},
+ {t:"ليه حاسس إني بعيد؟",when:"الأسبوع 4",
+  do:["(من القناة) جرد المُدخلات: اكتب بصراحة إيه اللي بيدخل عينك وودنك وبيقسّي قلبك.","اختار حاجة واحدة بس منهم، وقلّلها أسبوعين. مش لازم تقطعها خالص."],
+  v:[["KDRn6waN5cc","مع نفسي 25: الحيل النفسية والمخادعات، الضحك، قسوة القلب",13],["maimLDSNgOI","مع نفسي 24: الزهد النفسي، التعبير، الصدقة النفسية",17],["Foz2moPaC8c","مع نفسي 15: ما علاقة الإيمان بالمرض النفسي؟",14],["23aLD1S5bwU","مع نفسي 7: المُدخلات وعلاقتها بالصحة النفسية",15],["x3SaO_EdzWs","تخلية النفس لله من منظور نفسي: لماذا؟ وكيف؟",116]]},
+ {t:"القرآن والعلاقة مع ربنا (1)",when:"الأسبوع 5",
+  do:["لو عاداتك الـ3 بقوا ثابتين، زوّد حاجة واحدة بس (زي سنة الفجر، أو القرآن 10 دقايق بدل 5).","كل يوم اكتب سطر في «آية أو معنى وقفت عنده»."],
+  v:[["SanZ1UguFHE","لماذا القرآن دون غيره؟ وكيف أتلقّى القرآن؟",7],["v-5xuiZctxA","الله ثم النفس والآخرون: الله، أنا، الآخر",93],["hsGy2qI9xM8","أنا ومذكرتي: وِردي اليومي.. غنائم كريمة من قرآن كريم",1]]},
+ {t:"القرآن والعلاقة مع ربنا (2)",when:"الأسبوع 6",
+  do:["راجع الـ6 أسابيع: كنت فين، ووصلت لفين، وليه؟","قرّر هتكمّل بإيه: «مع نفسي»، أو «توبة نفس»، أو «فقه الإخلاص»."],
+  v:[["r0EveMvrNR4","ونفس: مقدمة في كيمياء العبادة (حلقة 2)",50],["0tjQX90Jw_U","ونفس: مقدمة في كيمياء العبادة (حلقة 3)",45],["xawj9tAhogs","توبة نفس 01: من صغائر الذنوب وحيرة الغايات إلى سكن التديّن",147],["vsr9xgUNwiw","أنا ومذكرتي: أين كنت، وأين وصلت، ولماذا",1]]}
+];
+const SUM={"Xk434LUKnqU":{"s":"لما تحس إنك بعيد عن ربنا، ابدأ بإنك تترك حاجة وإنت نيتك لله وبس. التعب في الأول مش دليل إنك فشلت. الصبر على التعب ده بيتحول مع الوقت لراحة ولذة، والأنس بالله هو أعظم عوض عن أي حاجة تسيبها.","x":"النهارده اختار حاجة واحدة بتسحبك لتحت، واتركها وإنت نيتك لله وبس."},"YDNQCThKH-A":{"s":"الإنسان بيرتاح لما يكون الله أولاً في قلبه، والتعلق بالناس بيتعبه. لو حسيت بتعب في ترك عادة، اعرف إنه امتحان صدق مش عذاب دائم. الأنس بالله بيخلي أبسط حاجات الحياة تكفي وتفرح.","x":"اقفل الهاتف ساعتين قبل النوم كل يوم، وخلي الوقت ده للمحاسبة مع نفسك ولعبادتك."},"RxhUSF_2dZw":{"s":"صلِّ الصلاة في وقتها وابدأ بأقل القليل واستمر عليه، لأن الهمة بتيجي بعد العادة مش قبلها. لو فاتك يوم أو صلاة ما تجلدش نفسك، ارجع من اللحظة الجاية وارحم نفسك مع الصدق. خصص كل يوم وقت قصير للقرآن بفهم المعنى، وقبل النوم راجع يومك في هدوء.","x":"قبل النوم ابعد الموبايل ودقيقة واحدة راجع فيها إيش عملت من الخماسية وإيش ما عملتوش، من غير جلد للذات."},"dkOQY0Qok_k":{"s":"الصلاة مش واجب بتخلّصه، دي محطة توقف ربنا حطها لك خمس مرات في اليوم. اقف عندها: ردّد مع الأذان، وراجع اللي عملته من الصلاة اللي فاتت، وارجع لربنا قبل ما ترجع للجري.","x":"النهارده مع كل أذان: ردّد ورا المؤذن، وقبل ما تكبّر اسأل نفسك «عملت إيه من الصلاة اللي فاتت لحد دلوقتي؟»."},"c34nIhSRIXM":{"s":"خلي الصلاة هي اللي ترتب يومك، مش يومك هو اللي يزق الصلاة. اختار عادة واحدة كويسة واربطها بصلاة ثابتة، فتبقى الصلاة هي المنبّه بتاعها. ولو حد شدّك وقت الصلاة، اتعلم تقول «لا، عندي صلاة».","x":"اربط النهارده عادة واحدة بصلاة الفجر (صفحة قرآن أو مشي `10 دقايق`) وكرّرها كل يوم أسبوع."},"jzuEBzpHt1w":{"s":"الفيديو بيقول إن الصلاة تبقى محور يومك، وإن الأعمال الصغيرة الثابتة بتغيّرك من جوه. ابدأ بعمل صغير ثابت كل يوم، وخليه بعد صلاة الفجر، وكرر ومتستقلوش.","x":"بعد صلاة الفجر، اقرأ صفحتين من القرآن كل يوم، وابدأ النهارده زي ما المتكلم قال."},"5iOahWz7fFA":{"s":"الوضوء مش مجرد غسلة، هو فاصل بينك وبين همّك ويرجعك لأصلك. انت طاهر في الأصل، والوسواس بيحاول يقنعك إنك نجس؛ اقبل على ربنا بطهارة روحك وجسدك وانت بتتوضى. اعمل وضوءك على مهل، وخد نفسك واستشعر كل عضو بتغسله.","x":"في وضوء الصلاة الجاية خد وقتك ومتسرفش في الماء، ووانت بتغسل كل عضو استشعر إن الماء بيغسل ذنبه."},"yPW5XV4wcP8":{"s":"الصلاة مش مجرد حركات، هي وقفة يقين إن الله بيسمعك وقريب منك. لما تسمع الأذان سيب اللي في إيدك، وقول الله أكبر بمعناها، وجهز قلبك للصلاة من غير انشغال. أحسن ظنك بربنا، وباب التوبة مفتوح دايما.","x":"بعد الأذان مباشرة وقبل الإقامة، قول الله أكبر بمعناها ووقف دقيقة تستحضر إنك بتقف قدام ربنا."},"AMcRQFEyyZg":{"s":"الحلقة بتقول إن الصلاة مش مجرد حركات، لما تعرف معناها وتطمن فيها بتدرب نفسك على الهدوء والصبر وكسر الكبر. لو حاسس إنك بعيد عن ربنا، ابدأ بتعلم الشروط والأركان، وخلي كل ركن ياخد حقه من الطمأنينة. ما تنتظرش الشعور بالخشوع الكامل، ابدأ بالطمأنينة اللي تقدر عليها.","x":"النهاردة جرب ركعة الوتر بالطمأنينة ومتعجلش الركوع والسجود."},"h17pN36J41o":{"s":"اللي حاسس إنه بعيد عن ربنا، الصلاة مش مجرد حركات. لما تقف بين يدي الله بوعي وتستقر في الركوع والسجود وتقول الأذكار بمعناها، هتحس بطمأنينة وخشوع بدل القلق. الطمأنينة ركن في الصلاة، والخشوع بيتعلم بالعلم والفهم مش بالفلوس ولا بالدورات.","x":"في كل صلاة اسكن بعد الركوع وبعد السجود بمقدار تسبيحتين قبل ما تتحرك."},"XoND0zb4_0c":{"s":"لو حاسس إن صلاتك بقت عادة، ما تدورش على صلاة جديدة، دوّر على نفسك الجديدة. اتعلم كل يوم حاجة صغيرة عن الصلاة أو القرآن، وادخل الصلاة اللي بعدها وإنت شايلها في قلبك. ولو جالك ملل، ده طبيعي، جاهد شوية وكمّل.","x":"النهارده اقرا تفسير آية واحدة من اللي بتقراهم في الصلاة، وصلّي الصلاة اللي بعدها بيها."},"KDRn6waN5cc":{"s":"لما تحس بضيق أو إحراج، ماتهربش بالتجاهل أو الضحك أو لوم غيرك. اسأل نفسك ليه زعلت، وقول رأيك بهدوء وصدق. كل ما قيمة نفسك تبقى واضحة، هتقدر تسمع النقد من غير ما تتعصب، وده بيريح القلب.","x":"النهارده قول لحد قريب منك رأيك في موضوع واحد بوضوح وأدب، من غير ما تلف وتدور."},"maimLDSNgOI":{"s":"خفف توقعاتك من نفسك ومن الناس، واعرف إن كل واحد مخلوق بنقصه. عبّر عن اللي جواك وقت ما يحصل، ومتستناش الطرف التاني يفهم لوحده. الراحة في الصدق وبساطة الحياة، والكبر الخفي والخجل بيخلوك تكتم وتتعب.","x":"النهارده عبّر عن حاجة واحدة اتكتمت بوضوح وبصدق للشخص المعني بيها، من غير ما تستنى منه يفهمها لوحده."},"Foz2moPaC8c":{"s":"الإيمان الحقيقي بيكبر مع التفكير والتأمل، والتعقل بيقرّب الإنسان من ربنا. لو حاسس بضيق أو اكتئاب، ده مش معناه إنك بعيد عن ربنا، والابتلاء ممكن يقرّبك منه. خد وقتك في التأمل والفهم قبل ما تحكم على نفسك أو على غيرك.","x":"خد آية واحدة من القرآن كل يوم، واقعد تفكر في معناها بهدوء، لأن الدكتور قال إن القراءة هي التعقل والتأمل."},"23aLD1S5bwU":{"s":"الفيديو بيقولك إن الراحة النفسية بتبدأ بالانتباه للي بيدخل عقلك، لأن كتر المحتوى بيغيّر طريقة تفكيرك وتصرفك من غير ما تحس. قبل ما تستهلك أي حاجة، اسأل نفسك هي هتقربك لأولوياتك ولا لأ. وعلّم نفسك تقف وتفكر قبل ما تحكم على حد أو تتأثر بحاجة.","x":"النهارده، قبل ما تفتح أي محتوى أو تتفرج على حاجة، اسأل نفسك: الحاجة دي هتقربني من اللي أنا عايزه ولا لأ؟"},"x3SaO_EdzWs":{"s":"الشوائب اللي في القلب تجاه ربنا أو نفسك أو الناس هي اللي بتعطل خشوعك في الصلاة، مش الصلاة نفسها. ابدأ بربنا: اكتب اللي في قلبك عنه، واقرأ عنه من كلامه، وخلي نص ساعة خلوة يومياً. واللي في قلبك تجاه الناس قوله بهدوء من غير انتقام ومن غير ما تنتظر اعتذار، وخلي الصلة الطيبة باقية.","x":"اكتب ورقة فيها الإشكالات اللي عندك مع ربنا، واقرأ عن أحدها في كلامه، وخلّي نص ساعة خلوة النهارده."},"SanZ1UguFHE":{"s":"القرآن فيه إجابة عن أسئلتك كلها، وأحسن طريق تعرف بيه ربنا هو كلامه عن نفسه. ابدأ بنية صادقة إنك تسمع من ربنا، واقفل المشتتات، واقرا بمعاني بسيطة ومعاك أسئلتك مكتوبة. علماء كتير قالوا إنهم ندموا إنهم ما عاشوش مع القرآن، فما تفوتش على نفسك الفرصة دي.","x":"قبل ما تقرا النهارده، اكتب أسئلتك على ورقة، واقفل الموبايل والمشتتات، واقرا معاها تفسير ميسّر."},"v-5xuiZctxA":{"s":"ربنا لازم يكون أولاً في قلبك، وبعده نفسك، وبعده الناس؛ ولما الترتيب يتعدل الطمأنينة بتيجي. قلل الغنا والمسلسلات والمشتتات، واقرا كل يوم نصيب من القرآن وسيرة النبي، وادعي ربنا بصدق إنه يكون أنسك. التوازن بين الناس وربنا بيتعلم بالتدريب، مش بالهروب من الناس.","x":"امتحن نفسك النهارده: لما ميعاد الصلاة يدخل، قوم من أي قعدة مليانة كلام ومشتتات من غير ما تتعلق بيها."},"hsGy2qI9xM8":{"s":"ابدأ ورد صغير من القرآن كل يوم، مش بس تقرا، افهم معاني الكلمات وسبب النزول. ممكن تختار موضوع يلمسك إنت، زي اللي بيوجعك أو اللي بتسأل فيه، وتشوف القرآن قال فيه إيه.","x":"حدد النهارده ورد صغير (صفحة واحدة مثلًا) واقرا معاني الكلمات الصعبة فيه، والتزم بيه أسبوع."},"r0EveMvrNR4":{"s":"الفيديو بيقول إن السعادة في العبادة بتيجي لما تفهمها وتعملها بإرادتك، مش بالزحمة ولا بالحماس الوقتي. ابدأ بحاجة صغيرة ثابتة كل يوم، وخليها تفرق في بيتك وشغلك. الطمأنينة والسعادة مراحل، واللي بيبتلي بيفضل مع ربنا.","x":"اختار عبادة واحدة تقدر عليها كل يوم (جزء صغير من القرآن بتدبر، أو صفحة من كتاب قصير) واتمسك بيها طول الشهر."},"0tjQX90Jw_U":{"s":"الراحة والسعادة مش في الحاجات اللي بتتعلق بيها، والطمأنينة هي خلو النفس من الكدر والقلق. الحزن مش عيب ومش معناه إنك بعيد عن ربنا، المهم ما يوقفكش عن شغلك وصلاتك.","x":"امتنع عن عادة ضارة واحدة لمدة 30 يوم، وادعم الامتناع بصحبة صالحة وقراءة القرآن."},"xawj9tAhogs":{"s":"الكلام ده عن شاب كان بعيد وحس بالغفلة والذنوب الصغيرة، وبدأ يتحرك من وسط الضيق. ما فيش وصفة واحدة، والتغيير بيحصل بالتدرج والصبر، والمحاولة التانية جزء من الصبر. ابدأ بالانزعاج اللي جواك ولا تستهين بيه، واسأل نفسك ليه بتعمل الحاجة دي.","x":"النهارده قبل أي عادة مؤذية اسأل نفسك «ليش بعملها؟» واكتب الجواب في ورقة."},"vsr9xgUNwiw":{"s":"راجع المذكرة اللي كتبتها من شهر تقريباً، وشوف إيه اللي اتحقق وإيه اللي لسه بعيد. اسأل نفسك هل فيه تقصير أو معوقات بتمنعك تعمل اللي لازم تعمله في يومك.","x":"افتح المذكرة النهارده وراجع اللي كتبته في البداية، وحدّد الفجوة بينه وبين وضعك الحالي."},"HTG87X8n_jE":{"s":"الجلسات دي دعم نفسي وقائي، مش علاج، ولو عندك اضطراب لازم تكلم متخصص. السعادة محتاجة مجهود بس مش صعبة، والنفس سهلة في الاستخدام ومعقدة من جوه. ابدأ بورقة وقلم واكتب إيه اللي انت عايزه فعلا من حياتك.","x":"النهارده اكتب في ورقة إيه اللي انت عايزه فعلا من الجلسات دي، وخلي له سؤال واضح."},"jn04TL3-kmA":{"s":"فهم النفس مش رفاهية، ولازم تكون صادق مع نفسك ومتقولش إنك مش محتاج. اكتب الأسئلة اللي في قلبك، وتابع إيه اتجاب عليه وإيه لسه. ولو عندك مشكلة نفسية، اسأل متخصص.","x":"النهارده اكتب في ورقة قائمة بالأسباب اللي مخليك مش مرتاح في حياتك، زي \"مش فاهم نفسي\"."},"4JUGxIBdqHM":{"s":"التنمية البشرية فيها خير وفيها خلط وادعاءات، فافحص المدرب قبل ما تصدق. الدكتور بيقول إن الإنسان ضعيف لوحده، وإن التوكل على الله أصح من الثقة في النفس وحدها. اسأل عن شهادة المدرب ومنهجه قبل ما تسمع منه.","x":"لما تسمع مدرب أو تشوف إعلان تدريب، اسأل مؤهله إيه وخبرته إيه قبل ما تصدق كلامه."},"0bp11HhXMdo":{"s":"الفيديو بيقولك إن معرفة النفس تدرج مستمر، وإنها لازم تبقى مبنية على الشرع والعلم الصحيح، مش على وعود سريعة. ابعد عن أي حل سريع أو كلام غامض بيوعدك بالراحة من غير دليل، واسأل دايما عن المصدر. ابدأ بخطوة صغيرة وكمّل عليها بالتدريج.","x":"قبل ما تحضر أي دورة أو تسمع أي كلام عن النفس، اسأل: مين اللي هيتكلم، وعلى أي أساس بيقول الكلام ده؟"},"-oIPp0TWrUU":{"s":"الفيديو بيقولك إن فهم النفس يبدأ بالتفكير الصح، وبعدين معرفة النفس، وبعدين التعامل مع الناس بالقبول والحوار الهادي. ابعد عن أي كلام بيتقال باسم الدين من غير أساس، وارجع دايما للمصدر الصح. خليك صادق مع نفسك الأول، وحاول تفهم سبب تصرفاتك قبل ما تحكم على غيرك.","x":"اسأل نفسك: ليه لازم أتعلم أفكر وأقرا قبل ما أدرس نفسي؟ واكتب الإجابة في ورقة النهارده."},"4ZL5uL_0HBo":{"s":"الفيديو بيقولك إن الراحة الداخلية بتبدأ بالوعي: تعرف إنت بتعمل إيه وبتفكر إزاي، وتفرّق بين اللي يستاهل اهتمامك واللي لأ. متحاولش تحل كل مشكلة لوحدها، ابحث عن الجذر اللي بيخلق المشاكل. خد بالك من اللي بيدخل عقلك كل يوم، وخلي عندك وقت تفكر فيه قبل ما تتأثر بيه.","x":"اكتب النهارده ثلاث حاجات بتدخل عقلك كل يوم وإنت فاكرها ماتأثرش فيك، وفكر هي بتأثر فيك إزاي."},"mEDBTlvCoz0":{"s":"الفيديو بيقولك إن اللي بتشوفه وتسمعه كل يوم بيغيّر طريقة تفكيرك وتصرفك وعلاقتك بنفسك وبالناس من غير ما تحس. ابدأ بإنك توقف عند اللي بيدخل بيتك وعقلك، وتقرر إيه اللي تستاهل تتعرض له. وخلي عندك وعي إنك تقدر تتجاهل بإرادتك، مش تتجاهل وإنت مش فاهم.","x":"النهارده اطفي التلفزيون لو مش محتاجه، أو حطه في ركن مش في النص، وشوف الفرق في تركيزك."},"TqX55qPfhzA":{"s":"الفيديو بيقولك إن الراحة الداخلية بتيجي من المعرفة، مش من الحماس أو الكلام المتكرر. اسأل عن الحاجات اللي بتعملها في دينك وحياتك: هل تعرف تعريفها ودليلها؟ ولو حد اتكلم في حاجة مهمة من غير دليل، اطلب منه التعريف والمصدر قبل ما تصدّقه.","x":"اكتب النهارده قائمة بثلاث حاجات بتعملها كل يوم (زي الصلاة أو الوضوء) وتعرف تعريفها ودليلها، ولو ما تعرفش، حطها أول أولوياتك للتعلم."},"a18LIO0-fjQ":{"s":"كتير من الخوف والوساوس والضيق بيبدأ من إننا مش عارفين نفسنا وهدفنا. اكتب في ورقة اللي مش فاهمه عن نفسك وخوفك وأولوياتك، وابدأ تتعلم حاجة بسيطة عن دينك. الفراغ بيدخل منه الوساوس، فاملا وقتك بحاجة نافعة.","x":"اكتب النهارده في ورقة مجاهيلك عن نفسك وخوفك وأولوياتك، وخليها قدامك."},"Rth-Sr42Wps":{"s":"الخوف والوساوس والضيق كتير منها بيبدأ من حاجة حقيقية مش عارفها عن نفسك، زي خوف من المستقبل أو مقارنة بالناس. اسأل نفسك بصدق: أنا عايز إيه؟ وعلاقتي بربنا إيه؟ ولو فيه حاجة مش مقتنع بيها، واجهها بعلم. ولو الضيق مكمل ومش قادر تتحكم فيه، اطلب مساعدة متخصص.","x":"اختار حاجة بتعديها كل يوم من غير ما تفكر فيها، ووقف عندها النهارده، واسأل نفسك بتعملها ليه وإيه أثرها عليك."},"-MDRa6yBpqY":{"s":"التفكير لوحده مش كفاية، لازم تقف عند الحاجات اللي بتعملها بالعادة وتسأل نفسك ليه بتعملها. اسمع الرد كله قبل ما تحكم، وبعدين رتب أفكارك واستنتج. رمضان فرصة تعمل توقف عن الحاجات اللي بتاخد وقتك وقلبك، زي الموبايل.","x":"وقف النهارده عند حاجة بتعديها كل يوم من غير ما تفكر فيها، واسأل نفسك ليه بتعملها."},"1SghU4IditI":{"s":"اللي بيقيّد الإنسان غالباً هو الجهل والهوى واللهو، مش الظروف بس. أكتر حاجة بتخليك في القلق إنك تفضل ثابت في مكانك، والخطوة الصغيرة أحسن من الثبات. اسأل نفسك بصدق: أنا رايح فين؟ وإيه اللي بيأخرني عن الطريق؟","x":"ابحث في محرك البحث عن كلمة «عقل» في القرآن، وشوف الآيات اللي فيها زي ما الدكتور طلب."},"uuZiTHv-xsw":{"s":"العقل في الإسلام مش بس إنك تفهم، ده إنك تضبط نفسك وتعمل بالعلم وتتواضع. اقرأ كل الأطراف قبل ما تحكم، وخلي عندك تواضع لأن عقلك ليه حدود. الحقيقة بتتوصل بالعقل والوحي والنظر مع بعض، والقرآن هو المرجع.","x":"اختار كتاب أو مقال بيخالف رأيك في موضوع بتفكر فيه، واقرأ منه صفحات بنية تفهم حجته."},"w5s6lnxVrh8":{"s":"خد وقت لنفسك كل يوم، واعرف نقاط ضعفك وقوتك قبل ما تنشغل برضا الناس. غايتك رضا الله، والاهتمام بنفسك مش أنانية، وده بيريحك وبيخليك تدي الناس بقلب مرتاح. قلل التليفون ساعتين قبل النوم وخلي وقت الخلوة مع نفسك.","x":"النهاردة اكتب ورقة تقول فيها إيه اللي بتعرفه عن نفسك، وطفّي التليفون ساعتين قبل النوم."},"RUdUWCThL2k":{"s":"ابعد عن الزحمة ساعة واختلي بنفسك. اسأل نفسك إنت عايز إيه، واعرف إنك مخلوق ناقص ومحتاج، وده بيخليك تقبل ضعفك من غير ما تجلد نفسك. قول لأهلك وللناس «لو سمحتوا، عايز أقعد مع نفسي»، وقرّب من ربنا بهدوء وصدق.","x":"اكتب النهاردة سؤالين في ورقة: إيه نقطك القوية اللي عايز تزكيها، وإيه نقطك الضعيفة اللي عايز تهذبها، وقعد مع نفسك شوية بعيد عن الموبايل."},"Ma-s7ijp7kM":{"s":"الإنسان مكوّن من جسد وروح، ومن غير الاتنين ما فيش نفس متوازنة. الإعاقة الحقيقية ممكن تكون في الروح حتى لو الجسم قوي، فاعتني بالاتنين. ربنا بينظر للقلوب، فحاول تقف في صلاتك بقلب حاضر.","x":"النهاردة اعمل جرد بسيط: هل ادّيت جسمك التغذية والراحة والرياضة، وهل ادّيت روحك حقها؟"},"mMT9PV_bCkw":{"s":"الإيمان الحقيقي مش كلام، لازم يتصدق بالقلب وبالعمل. ابدأ بتصحيح الفكرة اللي جواك، والشعور والسلوك هيتبعوها بالتدريج. الطمأنينة بتيجي لما تفكر صح وتعمل صح وتكون صادق مع نفسك ومع ربنا.","x":"اقرا كل يوم مادة علمية نافعة، واعمل تصرف صغير يطابق اللي بتقراه عشان السلوك يغذي الفكرة."},"kXSR7_Tk9ck":{"s":"أنت مخلوق ضعيف ومحتاج ربنا، وده مش عيب، ده أول خطوة للقرب منه. الحرية الحقيقية إنك تكون عبد لله وحده، مش عبد للشهرة ولا للناس ولا لرضاهم. اقبل ضعفك وجاهد تكمل النقص بهدوء، من غير ما تيأس أو تتوقع الكمال كله.","x":"النهارده قبل ما تصلي، قول لنفسك بصوت واضح إنك مخلوق ضعيف ومحتاج لربنا، واقبل ده من غير ما تحكم على نفسك بالفشل."},"_sJQLEVofMU":{"s":"الحاجة اللي بتوجعك غالبا بوابة للذة أكبر، والبعد عن ربنا هو الألم الأكبر، والأنس بيه هو اللذة اللي بتعوض كل تعب. ابدأ بلحظة صغيرة النهارده وانت حاسس إنها نعمة، وخلي صلاتك مكان تتذوق فيه الأنس بالله.","x":"النهارده اتبسط مع أهلك في لحظة واحدة وانت واعي إنها نعمة، زي ما الدكتور بيعمل مع بناته كل يوم."},"4-vwtITfO58":{"s":"الحلقة بتقول إن القرب من ربنا مش معناه نكد، والحب الصحيح مش تملك. لو قلبك تعبان من التعلق أو التوقعات العالية، ابدأ بخفض التوقعات ورفع تقبّل المعقولات.","x":"قبل أي يوم صعب، قول لنفسك إن أي حاجة متوقعتهاش ممكن تحصل، وخليك جاهز نفسياً بدل ما تتوقع إن كل حاجة هتتظبط."},"YXs3D6aUl2M":{"s":"الشقا الحقيقي مش التعب، الشقا إنك تبعد عن الذكر. القرآن نزل ليسعدك مش ليتعبك. الطمأنينة يعني نفسك خالية من الشوائب، مش إنك تفضل مبسوط طول الوقت. قلل مقارنتك بالناس وخفف توقعاتك، ولما تنزل ارجع لطمأنينتك تاني.","x":"اختار النهارده لذة بسيطة (زي أكلة بسيطة) واستمتع بيها من غير ما تقارنها بغيرها."},"C9trK9q7I_Y":{"s":"الفيديو بيقول إن أول خطوة للسكينة إنك تقعد مع نفسك كل يوم من غير موبايل، وتكتب اللي جواك بصدق. اللي بتكتمه بيتحول لوجع أو كره، واللي بتعترف بيه بيريّح. وابدأ بقبول ضعفك بدل ما تهرب منه.","x":"قبل النوم اطفي الموبايل واقعد مع نفسك واكتب في كراسة اللي حصل معاك النهارده بصراحة."},"chM1MffT_Yw":{"s":"لو حاسس إنك بعيد عن ربنا ومش قادر تخشع في صلاتك، ابدأ بإنك تقبل ضعفك من غير ما تيأس منه. ربنا ما بيكلفش نفس إلا وسعها، والتوبة بتجب اللي قبلها، وأنت مش مطلوب منك تكون ملاك.","x":"النهارده فكّر في ضعف واحد عندك، وقول لنفسك: «لا يكلف الله نفسا إلا وسعها»، وقرر تقبله من غير ما تيأس."},"M3EFmnoaakU":{"s":"لو حاسس إنك بعيد عن ربنا ومش مرتاح في صلاتك، ابدأ بإنك تقبل ضعفك من غير ما تيأس. الكبر والضغينة اللي جواك بيبعدوك عن ربنا، فافرّغهم بالاعتراف والدعاء واللي تحتاجه من ربنا.","x":"النهارده فكّر في شخص في قلبك عليه حاجة، وقول لنفسك «الله أولاً»، وانوي تخلّي اللي جواك من غير انتقام ومن غير شروط."},"7aUOt2LyL_0":{"s":"الصلاة بطمأنينة هي أول خطوة للراحة: ما تنتقلش من ركن لركن إلا لما نفسك ترجع لمكانها. ابدأ بالصلاة في وقتها وورد صغير كل يوم، وافتكر إن أقل القليل المستمر أحسن من كمال ما بيتعملش. اللي جواك ما تكبتوش، عبّر عنه بهدوء للناس اللي بتحبهم.","x":"النهارده صلّي صلاة واحدة بطمأنينة: ما تنتقلش من ركن لركن إلا لما نفسك ترجع، ووقف بعد السلام لحظة قبل ما تتكلم."},"DDfvTAMhKj4":{"s":"راحة القلب بتيجي لما تجعل ربنا أولاً وتقبل ضعفك وتعرف قدر نفسك من غير ما تحمّلها فوق طاقتها. ابدأ بأقل القليل وكمّل عليه كل يوم، والصلاة بطمأنينة هي أول خطوة. افتكر إن السعادة قرار بتاخده بنفسك، ومش لازم تستنى الناس تريحك.","x":"النهارده اقفل الموبايل ساعتين قبل النوم، زي ما قال المتكلم، وخلّي الوقت ده لربنا."}};
+const PRAYERS=[["fajr","الفجر"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]];
+const DEF_H=["الصلوات الخمسة في وقتها","5 دقايق قرآن بعد صلاة ثابتة","ذكر واحد ثابت (أذكار الصباح أو 100 استغفار)"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const key=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parse=k=>{const[a,b,c]=k.split("-").map(Number);return new Date(a,b-1,c)};
+const addDays=(k,n)=>{const d=parse(k);d.setDate(d.getDate()+n);return key(d)};
+const todayK=()=>key(new Date());
+const yt=id=>"https://www.youtube.com/watch?v="+id;
+const CHECK='<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
+
+let S={settings:{start:todayK(),habits:DEF_H.slice()},days:{},vids:{}};
+let cur=todayK(),db=null,uid=null,mode="loading";
+
+/* storage */
+const LS="rahla-v1";
+function lsLoad(){try{const x=JSON.parse(localStorage.getItem(LS)||"null");if(x)S=Object.assign(S,x)}catch(e){}}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+const timers={};
+function persist(docId,data){
+ lsSave();
+ if(!db||!uid)return flash();
+ clearTimeout(timers[docId]);
+ timers[docId]=setTimeout(async()=>{try{await db.doc("data/users/"+uid+"/"+docId).set(data);flash()}catch(e){$("saved").textContent="ماتحفظش على السيرفر، بس محفوظ على الجهاز ده."}},500);
+}
+function flash(){const t=new Date();const s="اتحفظ "+pad(t.getHours())+":"+pad(t.getMinutes());$("saved").textContent=s;$("ssaved").textContent=s}
+const saveDay=k=>persist("d-"+k,S.days[k]);
+const saveSettings=()=>persist("settings",S.settings);
+const saveVids=()=>persist("videos",{ids:S.vids});
+
+const day=k=>S.days[k]||(S.days[k]={h:[false,false,false],p:{},g:"",a:"",f:""});
+const full=k=>{const d=S.days[k];return d&&d.h&&d.h.every(Boolean)};
+
+/* week */
+function weekIdx(){const n=Math.floor((parse(todayK())-parse(S.settings.start))/864e5);return Math.max(0,Math.min(5,Math.floor(n/7)))}
+function streak(){let k=todayK(),n=0;if(!full(k))k=addDays(k,-1);while(full(k)){n++;k=addDays(k,-1)}return n}
+
+/* render today */
+function renderToday(){
+ const d=day(cur);const dt=parse(cur);
+ $("dlabel").textContent=dt.toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"})+(cur===todayK()?" (النهارده)":"");
+ $("nextd").disabled=cur>=todayK();
+ $("habits").innerHTML=S.settings.habits.map((h,i)=>`<div class="habit"><button class="tick" id="h${i}" data-i="${i}" aria-pressed="${!!d.h[i]}" aria-label="${esc(h)}">${CHECK}</button><span>${esc(h)}</span></div>`).join("");
+ $("prayers").innerHTML=PRAYERS.map(([id,n])=>{const p=d.p[id]||{};return `<div class="prayer"><span class="n">${n}</span><button class="chip" data-p="${id}" data-x="t" aria-pressed="${!!p.t}">في وقتها</button><div class="rate" role="group" aria-label="الحضور في ${n}">${[1,2,3,4,5].map(r=>`<button data-p="${id}" data-r="${r}" aria-pressed="${p.r===r}">${r}</button>`).join("")}</div></div>`}).join("");
+ for(const el of document.querySelectorAll("[data-k]"))if(document.activeElement!==el)el.value=d[el.dataset.k]||"";
+ const w=WEEKS[weekIdx()];
+ $("weekcard").innerHTML=`<span class="tag">${w.when} من 6</span><h2>${esc(w.t)}</h2><p class="hint">تطبيق الأسبوع ده</p><ul>${w.do.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+ $("weekline").textContent=w.when+": "+w.t;
+ $("streak").textContent=streak();
+}
+$("habits").addEventListener("click",e=>{const b=e.target.closest(".tick");if(!b)return;const d=day(cur);d.h[b.dataset.i]=!d.h[b.dataset.i];saveDay(cur);renderToday()});
+$("prayers").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=day(cur);const p=d.p[b.dataset.p]||(d.p[b.dataset.p]={});if(b.dataset.x)p.t=!p.t;else{const r=+b.dataset.r;p.r=p.r===r?0:r}saveDay(cur);renderToday()});
+for(const el of document.querySelectorAll("[data-k]"))el.addEventListener("input",()=>{day(cur)[el.dataset.k]=el.value;saveDay(cur)});
+$("prev").onclick=()=>{cur=addDays(cur,-1);renderToday()};
+$("nextd").onclick=()=>{if(cur<todayK()){cur=addDays(cur,1);renderToday()}};
+$("gotoday").onclick=()=>{cur=todayK();renderToday()};
+
+/* plan */
+const vidRow=([id,t,m])=>`<li class="${S.vids[id]?"done":""}"><button class="tick" data-v="${id}" aria-pressed="${!!S.vids[id]}" aria-label="خلّصت: ${esc(t)}">${CHECK}</button><div class="t"><a href="${yt(id)}" target="_blank" rel="noopener">${esc(t)}</a><small>${m} دقيقة</small>${SUM[id]?`<p class="s">${esc(SUM[id].s)}</p>${SUM[id].x?`<p class="x"><b>التمرين العملي:</b> ${esc(SUM[id].x)}</p>`:""}`:""}</div></li>`;
+function renderPlan(){
+ const wi=weekIdx();
+ $("weeks").innerHTML=WEEKS.map((w,i)=>`<div class="wk card"><h3>${w.when}: ${esc(w.t)} ${i===wi?"<em>إنت هنا</em>":""}</h3><div class="do"><b>التطبيق</b><ul>${w.do.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><ul class="vids">${w.v.map(vidRow).join("")}</ul></div>`).join("");
+}
+function renderNafsi(){
+ const done=NAFSI.filter(v=>S.vids[v[0]]).length;
+ const nx=NAFSI.findIndex(v=>!S.vids[v[0]]);
+ $("nafsibar").style.width=(done/30*100)+"%";
+ $("nafsicount").textContent=`خلّصت ${done} من 30`;
+ $("nafsinext").innerHTML=nx<0?`<p><b>خلّصت البرنامج كله، ما شاء الله.</b> ارجع للخطة واختار السلسلة الجاية.</p>`:`<span class="num">${nx+1}</span><p style="flex:1"><b>حلقة النهارده</b><br>${esc(NAFSI[nx][2])}</p><a class="btn" href="${yt(NAFSI[nx][0])}" target="_blank" rel="noopener">اتفرج</a>`;
+ $("nafsilist").innerHTML=NAFSI.map((v,i)=>vidRow([v[0],(i+1)+". "+v[2],v[1]])).join("");
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-v].tick");if(!b)return;const id=b.dataset.v;if(S.vids[id])delete S.vids[id];else S.vids[id]=todayK();saveVids();renderPlan();renderNafsi()});
+
+/* progress */
+function renderProg(){
+ const ks=[...Array(14)].map((_,i)=>addDays(todayK(),i-13));
+ $("p-days").textContent=ks.filter(full).length;
+ let on=0;ks.forEach(k=>PRAYERS.forEach(([p])=>{if(S.days[k]?.p?.[p]?.t)on++}));
+ $("p-ontime").textContent=Math.round(on/(14*5)*100)+"%";
+ $("p-vids").textContent=Object.keys(S.vids).length;
+ let h=`<span></span>`+ks.map(k=>`<span class="dh">${parse(k).getDate()}</span>`).join("");
+ S.settings.habits.forEach((n,i)=>{h+=`<span class="lb" title="${esc(n)}">${esc(n)}</span>`+ks.map(k=>`<span class="c ${S.days[k]?.h?.[i]?"on":""}"></span>`).join("")});
+ $("heat").innerHTML=h;
+ $("pbars").innerHTML=PRAYERS.map(([p,n])=>{const r=ks.map(k=>S.days[k]?.p?.[p]?.r).filter(Boolean);const a=r.length?r.reduce((x,y)=>x+y,0)/r.length:0;return `<div class="prow"><span>${n}</span><div class="bar" style="margin:0"><i style="width:${a/5*100}%"></i></div><b>${a?a.toFixed(1):"–"}</b></div>`}).join("");
+ const g=Object.keys(S.days).sort().reverse().filter(k=>S.days[k].g).slice(0,8);
+ $("ghanaim").innerHTML=g.length?g.map(k=>`<li><div class="t">${esc(S.days[k].g)}<small>${parse(k).toLocaleDateString("ar-EG",{day:"numeric",month:"long"})}</small></div></li>`).join(""):`<li class="note">لسه مفيش. اكتب أول غنيمة في «دفتر اليوم».</li>`;
+}
+
+/* settings */
+function renderSet(){
+ $("s-start").value=S.settings.start;
+ S.settings.habits.forEach((h,i)=>{const el=$("s-h"+i);if(document.activeElement!==el)el.value=h});
+ $("storeinfo").textContent=mode==="db"?"بياناتك محفوظة في حسابك، وبتظهرلك على أي جهاز تفتح منه. ومحدش غيرك يقدر يشوفها.":mode==="local"?"بياناتك محفوظة على الجهاز ده بس، فاستعمل نفس الجهاز.":"بيتحمّل…";
+}
+$("s-start").addEventListener("change",e=>{if(e.target.value){S.settings.start=e.target.value;saveSettings();renderAll()}});
+[0,1,2].forEach(i=>$("s-h"+i).addEventListener("input",e=>{S.settings.habits[i]=e.target.value||DEF_H[i];saveSettings();renderToday()}));
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S,null,1));$("copied").textContent="اتنسخت."}catch(e){$("copied").textContent="النسخ مش متاح هنا."}};
+
+/* tabs */
+const show=v=>{for(const b of document.querySelectorAll("nav button"))b.setAttribute("aria-selected",b.dataset.v===v);for(const s of document.querySelectorAll(".view"))s.classList.toggle("on",s.id==="v-"+v);({today:renderToday,plan:renderPlan,nafsi:renderNafsi,ram:renderRam,prog:renderProg,set:renderSet})[v]()};
+for(const b of document.querySelectorAll("nav button"))b.onclick=()=>show(b.dataset.v);
+
+
+/* ramadan */
+const RAM_D=[["الصلوات الخمسة في وقتها، وفي المسجد لو تقدر","نصيحة عامة"],["قبل كل صلاة: وقفة 30 ثانية والموبايل بعيد","من القناة"],["طمأنينة في الركوع والسجود، من غير استعجال","من القناة"],["ورد قرآن ثابت بفهم: صفحتين بعد الفجر على الأقل","من القناة"],["التراويح، أو قيام ولو ركعتين بهدوء","نصيحة عامة"],["دعاء بكلامك إنت قبل المغرب","نصيحة عامة"],["صدقة صغيرة، ولو كلمة طيبة","نصيحة عامة"],["صيام عن المُدخلات: ساعة كاملة من غير موبايل ولا مسلسلات","من القناة"],["قبل النوم: دقيقة تراجع فيها يومك من غير جلد ذات","من القناة"]];
+const RAM_P=[["دلوقتي لحد 31 يناير","خطة الـ6 أسابيع في تبويب «الخطة». ظبط تاريخ البداية من «الإعدادات»."],["أسبوع التجهيز (1 لـ7 فبراير تقريبًا)","اكتب في ورقة إنت عايز إيه من رمضان ده (من القناة). حدّد ورد القرآن بالصفحات. اختار مُدخل واحد هتصوم عنه طول الشهر (من القناة). ظبط نومك عشان الفجر والقيام (نصيحة عامة)."],["رمضان (من حوالي 8 فبراير)","الثوابت اللي هنا كل يوم. ابدأ بأقل القليل، وزوّد حاجة واحدة بس كل 10 أيام (من القناة)."],["العشر الأواخر","زوّد القيام، وأكتر من الدعاء المعروف «اللهم إنك عفو تحب العفو فاعف عني»، واعتكف ولو ساعات لو تقدر (نصيحة عامة)."],["بعد رمضان","سيب 3 عادات بس منهم ثابتين طول السنة، وحطهم في «أقل القليل» (من القناة: الهمة بتيجي بعد العادة)."]];
+const RAM_R=["أقل القليل اللي بيدوم أحسن من كتير بيقف.","الهمة بتيجي بعد العادة، مش قبلها: ابدأ وإنت مش متحمس.","لو فاتك يوم أو صلاة، ارجع من اللحظة الجاية من غير جلد ذات.","ماتستناش إحساس الخشوع الكامل: ابدأ بالطمأنينة في كل ركن.","اللي بيدخل عينك وودنك بيغيّر قلبك من غير ما تحس، فاختاره.","رمضان فرصة توقف عن الحاجات اللي بتاخد وقتك وقلبك، زي الموبايل."];
+function renderRam(){
+ const d=day(todayK()),r=d.r||{},n=RAM_D.filter((x,i)=>r[i]).length;
+ $("ramlist").innerHTML=RAM_D.map(([t,src],i)=>`<div class="habit"><button class="tick" data-r="${i}" aria-pressed="${!!r[i]}" aria-label="${esc(t)}">${CHECK}</button><span>${esc(t)}<small class="src">${src}</small></span></div>`).join("");
+ $("rambar").style.width=Math.round(n/RAM_D.length*100)+"%";
+ $("ramcount").textContent=`النهارده: ${n} من ${RAM_D.length}`;
+ $("ramphases").innerHTML=RAM_P.map(([h,t])=>`<li><b>${esc(h)}</b><br>${esc(t)}</li>`).join("");
+ $("ramrules").innerHTML=RAM_R.map(x=>`<li>${esc(x)} <small class="src">من القناة</small></li>`).join("");
+}
+$("ramlist").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;const k=todayK(),d=day(k);d.r=d.r||{};const i=b.dataset.r;if(d.r[i])delete d.r[i];else d.r[i]=true;saveDay(k);renderRam()});
+function renderAll(){renderToday();renderPlan();renderNafsi();renderRam();renderProg();renderSet()}
+lsLoad();renderAll();
+
+(async()=>{
+ const to=setTimeout(()=>{if(mode==="loading"){mode="local";renderSet()}},10000);
+ try{
+  const c=window.claude;
+  const [d,u]=await Promise.all([c?.use?.("db"),c?.use?.("user")]);
+  if(!d||!u){clearTimeout(to);mode="local";return renderSet()}
+  const id=await u.id();
+  const snap=await d.collection("data/users/"+id).get();
+  clearTimeout(to);
+  db=d;uid=id;mode="db";
+  if(snap.docs.length){
+   for(const s of snap.docs){const x=JSON.parse(JSON.stringify(s.data()));
+    if(s.id==="settings")S.settings=Object.assign({start:todayK(),habits:DEF_H.slice()},x);
+    else if(s.id==="videos")S.vids=x.ids||{};
+    else if(s.id.startsWith("d-"))S.days[s.id.slice(2)]=x;}
+  }else if(!snap.metadata?.fromCache && Object.keys(S.days).length){
+   /* first time on the server: carry over what this device already holds */
+   saveSettings();saveVids();for(const k of Object.keys(S.days))saveDay(k);
+  }
+  lsSave();renderAll();
+ }catch(e){clearTimeout(to);mode="local";renderSet()}
+})();
+
+addEventListener("claude:export",e=>e.detail.setRows("#nafsilist",NAFSI.map((v,i)=>({"الحلقة":i+1,"العنوان":v[2],"الرابط":yt(v[0]),"خلّصتها":S.vids[v[0]]?"نعم":"لا"}))));
+}
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>
